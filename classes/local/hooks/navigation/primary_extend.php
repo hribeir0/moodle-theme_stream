@@ -24,13 +24,16 @@ namespace theme_stream\local\hooks\navigation;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class primary_extend {
-
     /**
      * Allows plugins to insert nodes into site primary navigation
      *
      * @param \core\hook\navigation\primary_extend $hook
      */
     public static function callback(\core\hook\navigation\primary_extend $hook): void {
+        global $CFG;
+        if ($CFG->theme !== 'stream') {
+            return;
+        }
         $primarynav = $hook->get_primaryview();
 
         // If able to create users print new node branch.

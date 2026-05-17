@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.7 - 2026-05-16
+- [FIX] Main slider - Bootstrap 5 compatible
+- [FIX] Secondary navigation alignment
+- [FIX] Navigation hook active only if Stream is in use
+
 ## Version 1.6 - 2025-07-06
 - Moodle 5.0 version compatibility
 

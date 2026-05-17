@@ -26,42 +26,42 @@
 defined('MOODLE_INTERNAL') || die();
 
     // Footer tab.
-    $page = new admin_settingpage ('theme_stream_footer', get_string('footersettings', 'theme_stream'));
+    $page = new admin_settingpage('theme_stream_footer', get_string('footersettings', 'theme_stream'));
     // Social Networks.
     $page->add(new admin_setting_heading('theme_stream/socialmedia', get_string('socialmedia', 'theme_stream'), ''));
     $name = 'theme_stream/facebookurl';
     $title = get_string('facebookurl', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, '' , 'https://www.facebook.com/myfacebookpage/');
+    $setting = new admin_setting_configtext($name, $title, '', 'https://www.facebook.com/myfacebookpage/');
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_stream/instagramurl';
     $title = get_string('instagramurl', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, '' , 'https://www.instagram.com/myinstagrampage/');
+    $setting = new admin_setting_configtext($name, $title, '', 'https://www.instagram.com/myinstagrampage/');
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_stream/pinteresturl';
     $title = get_string('pinteresturl', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, '' , 'https://www.pinterest.pt/mypinterestpage/');
+    $setting = new admin_setting_configtext($name, $title, '', 'https://www.pinterest.pt/mypinterestpage/');
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_stream/linkedinurl';
     $title = get_string('linkedinurl', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, '' , 'https://www.linkedin.com/company/mylinkedinpage');
+    $setting = new admin_setting_configtext($name, $title, '', 'https://www.linkedin.com/company/mylinkedinpage');
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_stream/twitterurl';
     $title = get_string('twitterurl', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, '' , 'https://x.com/myxhandle');
+    $setting = new admin_setting_configtext($name, $title, '', 'https://x.com/myxhandle');
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_stream/youtubeurl';
     $title = get_string('youtubeurl', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, '' , 'https://www.youtube.com/myyoutubepage');
+    $setting = new admin_setting_configtext($name, $title, '', 'https://www.youtube.com/myyoutubepage');
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 

@@ -53,17 +53,19 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $bodynotifications = '';
         foreach ($notifications as $notification) {
             $bodynotifications .= $this->render_from_template(
-                    $notification->get_template_name(),
-                    $notification->export_for_template($this)
-                );
+                $notification->get_template_name(),
+                $notification->export_for_template($this)
+            );
         }
 
         $output = \html_writer::span($bodynotifications, 'notifications', ['id' => 'user-notifications']);
         // Prints course visibility warning - Start. If hidden and in course main page hribeiro July 2022.
         $layout = ($this->page->pagelayout);
         if ($this->page->course->visible == 0 && $layout == "course") {
-            $output = \html_writer::div('<span class="icon fa fa-eye-slash"></span>' . get_string('hiddencourse',
-            'theme_stream'), 'alert alert-danger hiddencourse');
+            $output = \html_writer::div('<span class="icon fa fa-eye-slash"></span>' . get_string(
+                'hiddencourse',
+                'theme_stream'
+            ), 'alert alert-danger hiddencourse');
         }
         // Prints course visibility warning - Ending.
 
@@ -72,7 +74,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             return $output;
         }
 
-        require_once($CFG->dirroot.'/course/lib.php');
+        require_once($CFG->dirroot . '/course/lib.php');
         $functioncalled = true;
         $courseformat = course_get_format($this->page->course);
         if (($obj = $courseformat->course_content_header()) !== null) {
@@ -104,7 +106,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $acceptedtypes = $overviewfilesoptions['accepted_types'];
             if ($acceptedtypes !== '*') {
                 foreach ($files as $key => $file) {
-                    if (!file_extension_in_typegroup($file->get_filename() , $acceptedtypes)) {
+                    if (!file_extension_in_typegroup($file->get_filename(), $acceptedtypes)) {
                         unset($files[$key]);
                     }
                 }
@@ -122,9 +124,12 @@ class core_renderer extends \theme_boost\output\core_renderer {
         foreach ($files as $file) {
             $isimage = $file->is_valid_image();
             if ($isimage) {
-                $courseimage = \moodle_url::make_file_url("$CFG->wwwroot/pluginfile.php", '/' . $file->get_contextid() . '/'
-                . $file->get_component() . '/' . $file->get_filearea() . $file->get_filepath() . $file->get_filename() ,
-                !$isimage);
+                $courseimage = \moodle_url::make_file_url(
+                    "$CFG->wwwroot/pluginfile.php",
+                    '/' . $file->get_contextid() . '/'
+                    . $file->get_component() . '/' . $file->get_filearea() . $file->get_filepath() . $file->get_filename(),
+                    !$isimage
+                );
             }
         }
         // Sets paths for printing different images depending on the existing files hribeiro 2022.
@@ -144,8 +149,10 @@ class core_renderer extends \theme_boost\output\core_renderer {
         } else if ($homepage == HOMEPAGE_SITE) {
             $homepagetype = 'site-index';
         }
-        if ($this->page->include_region_main_settings_in_header_actions() &&
-                !$this->page->blocks->is_block_present('settings')) {
+        if (
+            $this->page->include_region_main_settings_in_header_actions() &&
+                !$this->page->blocks->is_block_present('settings')
+        ) {
             // Only include the region main settings if the page has requested it and it doesn't already have
             // the settings block on it. The region main settings are included in the settings block and
             // duplicating the content causes behat failures.
@@ -207,10 +214,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $sitefont = $theme->settings->bunnyfonts;
             $loadbunnyfont =
             '<link rel="preconnect" href="https://fonts.bunny.net">
-            <link href="https://fonts.bunny.net/css?family='. $sitefont .':400" rel="stylesheet" />';
+            <link href="https://fonts.bunny.net/css?family=' . $sitefont . ':400" rel="stylesheet" />';
 
             return $loadbunnyfont;
         }
-
     }
 }

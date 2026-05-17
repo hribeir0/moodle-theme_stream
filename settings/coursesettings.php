@@ -26,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 // Course tab.
-$page = new admin_settingpage ('theme_stream_course', get_string('coursesettings', 'backup'));
+$page = new admin_settingpage('theme_stream_course', get_string('coursesettings', 'backup'));
 
 // Sticky secondary navigation.
 $name = 'theme_stream/stickynav';
@@ -61,8 +61,14 @@ $page->add($setting);
 $name = 'theme_stream/courseheaderimg';
 $title = get_string('courseheaderimg', 'theme_stream');
 $description = get_string('courseheaderimg_desc', 'theme_stream');
-$setting = new admin_setting_configstoredfile($name, $title, $description, 'courseheaderimg', 0,
-['maxfiles' => 1, 'accepted_types' => 'web_image']);
+$setting = new admin_setting_configstoredfile(
+    $name,
+    $title,
+    $description,
+    'courseheaderimg',
+    0,
+    ['maxfiles' => 1, 'accepted_types' => 'web_image']
+);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 

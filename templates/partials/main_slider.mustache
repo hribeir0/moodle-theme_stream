@@ -15,67 +15,65 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template theme_stream/head
+    @template theme_stream/partials/main_slider
 
-    Stream head template.
+    Bootstrap 5 homepage slider template.
 
     Example context (json):
-    { "output" :
-        {
-            "index" : 0,
-            "active" : 1,
-            "single" : 1,
-            "sliderimage" : "beautiful.jpg",
-            "homepageheroimage" : "https://placehold.co/1920x600",
-            "herotitle": "Slider title",
-            "slidermotto": "This is my motto",
-            "sliderlink": "https://google.com",
-            "sliderbutton": "My text"
-        }
+    {
+        "slides": [
+            {
+                "index": 0,
+                "active": true,
+                "single": false,
+                "sliderimage": "beautiful.jpg",
+                "herotitle": "Slider title",
+                "slidermotto": "This is my motto",
+                "sliderlink": "https://example.com",
+                "sliderbutton": "My text"
+            }
+        ]
     }
 }}
 
-
-
-<div id="herocarousel" class="main-carousel carousel slide" data-ride="carousel">
-    <ol class="carousel-indicators">
+<div id="herocarousel" class="main-carousel carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
         {{#slides}}
             {{^single}}
-                <li data-target="#herocarousel" data-slide-to="{{index}}" title="{{#str}}jumptoslide,
-                theme_stream{{/str}}" {{#active}}class="active">{{/active}}</li>
+                <button type="button" data-bs-target="#herocarousel" data-bs-slide-to="{{index}}" {{#active}}class="active" aria-current="true"{{/active}} aria-label="{{#str}}jumptoslide, theme_stream{{/str}}"></button>
             {{/single}}
         {{/slides}}
-    </ol>
+    </div>
     <div class="carousel-inner">
         {{#slides}}
-        <div class="carousel-item {{#active}}active{{/active}}">
-            <img class="d-block w-100" src="{{{sliderimage}}}" alt="Slide {{index}} image">
-            <div class="overlay slide{{index}}">
-                <div class="container">
-                    <div class="carousel-caption">
-                        <h1 class="display-4">{{herotitle}}</h1>
-                        <p class="h5">{{slidermotto}}</p>
-                        {{#sliderlink}}
-                        <a href="{{{sliderlink}}}" class="btn btn-primary btn-lg" role="button">{{sliderbutton}}</a>
-                        {{/sliderlink}}
+            <div class="carousel-item {{#active}}active{{/active}}">
+                <img class="d-block w-100" src="{{{sliderimage}}}" alt="Slide {{index}} image">
+                <div class="overlay slide{{index}}">
+                    <div class="container">
+                        <div class="carousel-caption">
+                            <h1 class="display-4">{{herotitle}}</h1>
+                            <p class="h5">{{slidermotto}}</p>
+                            {{#sliderlink}}
+                                <a href="{{{sliderlink}}}" class="btn btn-primary btn-lg mt-3" role="button">{{sliderbutton}}</a>
+                            {{/sliderlink}}
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         {{/slides}}
     </div>
     {{#slides}}
-        {{^single}}
-    <a class="carousel-control carousel-control-prev" href="#herocarousel" role="button" data-slide="prev" title="{{#str}}prev,
-    theme_stream{{/str}}">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-    </a>
-    <a class="carousel-control carousel-control-next" href="#herocarousel" role="button" data-slide="next" title="{{#str}}next,
-    theme_stream{{/str}}">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-    </a>
-        {{/single}}
+        {{#active}}
+            {{^single}}
+                <button class="carousel-control-prev" type="button" data-bs-target="#herocarousel" data-bs-slide="prev" title="{{#str}}prev, theme_stream{{/str}}">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">{{#str}}prev, theme_stream{{/str}}</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#herocarousel" data-bs-slide="next" title="{{#str}}next, theme_stream{{/str}}">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">{{#str}}next, theme_stream{{/str}}</span>
+                </button>
+            {{/single}}
+        {{/active}}
     {{/slides}}
 </div>

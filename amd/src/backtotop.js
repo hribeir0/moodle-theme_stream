@@ -32,7 +32,7 @@ const Selectors = {
 // Get the button because the data-action doesn't work to add classes.
 let backToTop = document.getElementById("back-to-top");
 
- /**
+/**
  * Show or hide back to top button.
  *
  */
