@@ -18,7 +18,7 @@
     font-family: $sitefont, 'Nunito', Verdana, sans-serif;
 }
 // Fixes dropdown font while using Firefox. https://bugzilla.mozilla.org/show_bug.cgi?id=1536148
-@-moz-document url-prefix() {
+@supports (-moz-appearance: none) {
     form select option {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }

@@ -31,7 +31,6 @@ namespace theme_stream\output\core;
  * $renderer = $PAGE->get_renderer('core','course');
  */
 class course_renderer extends \core_course_renderer {
-
     /**
      * Renders the activity navigation.
      *
@@ -50,7 +49,7 @@ class course_renderer extends \core_course_renderer {
             // Replaces the activity name for the theme string.
             $prevlink = str_replace($prevoriginal, get_string('prevactivity', 'theme_stream'), $prevoriginal);
             // Adds a new icon.
-            $data->prevlink->text = '<i class="fa fa-arrow-circle-left" aria-hidden="true"></i> ' .$prevlink;
+            $data->prevlink->text = '<i class="fa fa-arrow-circle-left" aria-hidden="true"></i> ' . $prevlink;
             // Tooltip data.
             $data->prevlink->attributes = [
                 ['name' => 'data-toggle', 'value' => 'tooltip'],
@@ -66,7 +65,7 @@ class course_renderer extends \core_course_renderer {
             // Replaces the activity name for the theme string.
             $nextlink = str_replace($nextoriginal, get_string('nextactivity', 'theme_stream'), $nextoriginal);
             // Adds a new icon.
-            $data->nextlink->text = '<i class="fa fa-arrow-circle-right" aria-hidden="true"></i> ' .$nextlink;
+            $data->nextlink->text = '<i class="fa fa-arrow-circle-right" aria-hidden="true"></i> ' . $nextlink;
             // Tooltip data.
             $data->nextlink->attributes = [
                 ['name' => 'data-toggle', 'value' => 'tooltip'],

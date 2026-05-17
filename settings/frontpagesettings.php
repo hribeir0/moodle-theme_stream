@@ -26,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 // Frontpage tab.
-$page = new admin_settingpage ('theme_stream_frontpage', get_string('frontpagestream', 'theme_stream'));
+$page = new admin_settingpage('theme_stream_frontpage', get_string('frontpagestream', 'theme_stream'));
 
 $page->add(new admin_setting_heading('theme_stream/slidersettingheading', get_string('slidersettingheading', 'theme_stream'), ''));
 
@@ -41,19 +41,19 @@ $choices = [
 $name = 'theme_stream/slidestotal';
 $title = get_string('slidestotal', 'theme_stream');
 $description = get_string('slidestotal_desc', 'theme_stream');
-$setting = new admin_setting_configselect($name, $title, $description , '1', $choices);
+$setting = new admin_setting_configselect($name, $title, $description, '1', $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
 
 $slidestotal = get_config('theme_stream', 'slidestotal');
 $i = 0;
-while ($i < $slidestotal ) {
+while ($i < $slidestotal) {
     // Prints slider title settings per total.
     $name = 'theme_stream/herotitle' . $i;
     $title = get_string('herotitle', 'theme_stream') . $i;
     $description = get_string('herotitle_desc', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, $description , 'Hogwarts Academy', PARAM_TEXT);
+    $setting = new admin_setting_configtext($name, $title, $description, 'Hogwarts Academy', PARAM_TEXT);
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
@@ -61,8 +61,13 @@ while ($i < $slidestotal ) {
     $name = 'theme_stream/heromotto' . $i;
     $title = get_string('heromotto', 'theme_stream') . $i;
     $description = get_string('heromotto_desc', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, $description ,
-    'The finest school of witchcraft and wizardry in the world.' , PARAM_TEXT);
+    $setting = new admin_setting_configtext(
+        $name,
+        $title,
+        $description,
+        'The finest school of witchcraft and wizardry in the world.',
+        PARAM_TEXT
+    );
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
@@ -70,7 +75,7 @@ while ($i < $slidestotal ) {
     $name = 'theme_stream/herolink' . $i;
     $title = get_string('herolink', 'theme_stream') . $i;
     $description = get_string('herolink_desc', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, $description , null , PARAM_TEXT);
+    $setting = new admin_setting_configtext($name, $title, $description, null, PARAM_TEXT);
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
@@ -78,7 +83,7 @@ while ($i < $slidestotal ) {
     $name = 'theme_stream/sliderbutton' . $i;
     $title = get_string('sliderbutton', 'theme_stream') . $i;
     $description = get_string('sliderbutton_desc', 'theme_stream');
-    $setting = new admin_setting_configtext($name, $title, $description , null , PARAM_TEXT);
+    $setting = new admin_setting_configtext($name, $title, $description, null, PARAM_TEXT);
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
@@ -87,8 +92,14 @@ while ($i < $slidestotal ) {
     $title = get_string('homepageheroimage', 'theme_stream') . $i;
     $description = get_string('homepageheroimage_desc', 'theme_stream');
     $filearea = 'homepageheroimage' . $i;
-    $setting = new admin_setting_configstoredfile($name, $title, $description, $filearea, 0,
-    ['maxfiles' => 1, 'accepted_types' => 'web_image']);
+    $setting = new admin_setting_configstoredfile(
+        $name,
+        $title,
+        $description,
+        $filearea,
+        0,
+        ['maxfiles' => 1, 'accepted_types' => 'web_image']
+    );
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
@@ -124,7 +135,7 @@ $page->add(new admin_setting_heading('theme_stream/catwidgetheading', get_string
 $name = 'theme_stream/catwidget';
 $title = get_string('catwidget', 'theme_stream');
 $description = get_string('catwidget_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
@@ -134,7 +145,7 @@ $name = 'theme_stream/choosencats';
 $title = get_string('choosencats', 'theme_stream');
 $description = get_string('choosencats_desc', 'theme_stream');
 $args = ['multiple' => true, 'manageurl' => false];
-$setting = new \core_admin\local\settings\autocomplete($name, $title, $description, null , $choices, $args);
+$setting = new \core_admin\local\settings\autocomplete($name, $title, $description, null, $choices, $args);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/choosencats', 'theme_stream/catwidget', 'notchecked');
 $page->add($setting);
@@ -143,7 +154,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcategoriescopy';
 $title = get_string('featuredcategoriessubtitle', 'theme_stream');
 $description = get_string('featuredcategoriessubtitle_desc', 'theme_stream');
-$setting = new admin_setting_configtext($name, $title, $description , '', PARAM_TEXT);
+$setting = new admin_setting_configtext($name, $title, $description, '', PARAM_TEXT);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcategoriescopy', 'theme_stream/catwidget', 'notchecked');
 $page->add($setting);
@@ -152,7 +163,7 @@ $page->add($setting);
 $name = 'theme_stream/showcoursescount';
 $title = get_string('showcoursescount', 'theme_stream');
 $description = get_string('showcoursescount_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/showcoursescount', 'theme_stream/catwidget', 'notchecked');
 $page->add($setting);
@@ -160,7 +171,7 @@ $page->add($setting);
 $name = 'theme_stream/counthiddencourses';
 $title = get_string('counthiddencourses', 'theme_stream');
 $description = get_string('counthiddencourses_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 0);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 0);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/counthiddencourses', 'theme_stream/showcoursescount', 'notchecked');
 $page->add($setting);
@@ -175,7 +186,7 @@ $choices = [
     '3' => '4',
     '2' => '6',
 ];
-$setting = new admin_setting_configselect($name, $title, $description , '4', $choices);
+$setting = new admin_setting_configselect($name, $title, $description, '4', $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/catwidgetcolumns', 'theme_stream/catwidget', 'notchecked');
 $page->add($setting);
@@ -184,21 +195,30 @@ $page->add($setting);
 $name = 'theme_stream/catwidgetimage';
 $title = get_string('catwidgetimage', 'theme_stream');
 $description = get_string('catwidgetimage_desc', 'theme_stream');
-$setting = new admin_setting_configstoredfile($name, $title, $description, 'catwidgetimage', 0,
-['maxfiles' => 1, 'accepted_types' => 'web_image']);
+$setting = new admin_setting_configstoredfile(
+    $name,
+    $title,
+    $description,
+    'catwidgetimage',
+    0,
+    ['maxfiles' => 1, 'accepted_types' => 'web_image']
+);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/catwidgetimage', 'theme_stream/catwidget', 'notchecked');
 $page->add($setting);
 
 // Promox Widget heading.
-$page->add(new admin_setting_heading('theme_stream/promoboxwidgetheading',
-    get_string('promoboxwidgetheading', 'theme_stream'), ''));
+$page->add(new admin_setting_heading(
+    'theme_stream/promoboxwidgetheading',
+    get_string('promoboxwidgetheading', 'theme_stream'),
+    ''
+));
 
 // Promobox Widget.
 $name = 'theme_stream/homepagepromoboxwidget';
 $title = get_string('homepagepromoboxwidget', 'theme_stream');
 $description = get_string('homepagepromoboxwidget_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
@@ -207,7 +227,7 @@ $name = 'theme_stream/homepagepromoboxtitle';
 $title = get_string('homepagepromoboxtitle', 'theme_stream');
 $description = get_string('homepagepromoboxtitle_desc', 'theme_stream');
 $default = 'The best Wizarding School';
-$setting = new admin_setting_configtext($name, $title, $description , $default, PARAM_TEXT);
+$setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/homepagepromoboxtitle', 'theme_stream/homepagepromoboxwidget', 'notchecked');
 $page->add($setting);
@@ -236,7 +256,7 @@ $page->add($setting);
 $name = 'theme_stream/homepagepromoboxurl';
 $title = get_string('homepagepromoboxurl', 'theme_stream');
 $description = get_string('homepagepromoboxurl_desc', 'theme_stream');
-$default = $CFG->wwwroot .'/login/signup.php';
+$default = $CFG->wwwroot . '/login/signup.php';
 $setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/homepagepromoboxurl', 'theme_stream/homepagepromoboxwidget', 'notchecked');
@@ -247,21 +267,30 @@ $page->add($setting);
 $name = 'theme_stream/homepagepromoboximage';
 $title = get_string('homepagepromoboximage', 'theme_stream');
 $description = get_string('homepagepromoboximage_desc', 'theme_stream');
-$setting = new admin_setting_configstoredfile($name, $title, $description, 'homepagepromoboximage', 0,
-['maxfiles' => 1, 'accepted_types' => 'web_image']);
+$setting = new admin_setting_configstoredfile(
+    $name,
+    $title,
+    $description,
+    'homepagepromoboximage',
+    0,
+    ['maxfiles' => 1, 'accepted_types' => 'web_image']
+);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/homepagepromoboximage', 'theme_stream/homepagepromoboxwidget', 'notchecked');
 $page->add($setting);
 
 // Featured Courses Widget heading.
-$page->add(new admin_setting_heading('theme_stream/featuredcourseswidgetheading',
-    get_string('featuredcourseswidgetheading', 'theme_stream'), ''));
+$page->add(new admin_setting_heading(
+    'theme_stream/featuredcourseswidgetheading',
+    get_string('featuredcourseswidgetheading', 'theme_stream'),
+    ''
+));
 
 // Featured Courses Widget.
 $name = 'theme_stream/featuredcourseswidget';
 $title = get_string('featuredcourseswidget', 'theme_stream');
 $description = get_string('featuredcourseswidget_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
@@ -269,7 +298,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcoursesshowcat';
 $title = get_string('featuredcoursesshowcat', 'theme_stream');
 $description = get_string('featuredcoursesshowcat_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcoursesshowcat', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -278,7 +307,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcoursesshowcatfirst';
 $title = get_string('featuredcoursesshowcatfirst', 'theme_stream');
 $description = get_string('featuredcoursesshowcatfirst_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 0);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 0);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcoursesshowcatfirst', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -287,8 +316,14 @@ $page->add($setting);
 $name = 'theme_stream/coursecardimage';
 $title = get_string('coursecardimage', 'theme_stream');
 $description = get_string('coursecardimage_desc', 'theme_stream');
-$setting = new admin_setting_configstoredfile($name, $title, $description, 'coursecardimage', 0,
-['maxfiles' => 1, 'accepted_types' => 'web_image']);
+$setting = new admin_setting_configstoredfile(
+    $name,
+    $title,
+    $description,
+    'coursecardimage',
+    0,
+    ['maxfiles' => 1, 'accepted_types' => 'web_image']
+);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/coursecardimage', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -304,7 +339,7 @@ $choices = [
     '12' => '12',
     '15' => '15',
 ];
-$setting = new admin_setting_configselect($name, $title, $description , '6', $choices);
+$setting = new admin_setting_configselect($name, $title, $description, '6', $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcoursesmax', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -313,7 +348,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcourseshidden';
 $title = get_string('featuredcourseshidden', 'theme_stream');
 $description = get_string('featuredcourseshidden_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 0);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 0);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcourseshidden', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -322,7 +357,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcoursesfuture';
 $title = get_string('featuredcoursesfuture', 'theme_stream');
 $description = get_string('featuredcoursesfuture_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcoursesfuture', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -331,7 +366,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcoursesrating';
 $title = get_string('featuredcoursesrating', 'theme_stream');
 $description = get_string('featuredcoursesrating_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcoursesrating', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);
@@ -340,7 +375,7 @@ $page->add($setting);
 $name = 'theme_stream/featuredcoursesstartdate';
 $title = get_string('featuredcoursesstartdate', 'theme_stream');
 $description = get_string('featuredcoursesstartdate_desc', 'theme_stream');
-$setting = new admin_setting_configcheckbox($name, $title, $description , 1);
+$setting = new admin_setting_configcheckbox($name, $title, $description, 1);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $settings->hide_if('theme_stream/featuredcoursesstartdate', 'theme_stream/featuredcourseswidget', 'notchecked');
 $page->add($setting);

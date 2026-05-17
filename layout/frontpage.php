@@ -133,7 +133,8 @@ while ($i < $slidestotal) {
     if (empty($theme->settings->$sliderimage)) {
         $data['slides'][$i]['sliderimage'] = $defaultimage;
     } else {
-        $data['slides'][$i]['sliderimage'] = $theme->setting_file_url($sliderimage, $sliderimage);;
+        $data['slides'][$i]['sliderimage'] = $theme->setting_file_url($sliderimage, $sliderimage);
+        ;
     }
     $i++;
 }
@@ -141,7 +142,7 @@ while ($i < $slidestotal) {
 $templatecontext = array_merge($templatecontext, $data);
 
 // Categories Widget.
-if ($theme->settings->catwidget ) {
+if ($theme->settings->catwidget) {
     $templatecontext = array_merge($templatecontext, theme_stream_show_catfrontpage());
 }
 

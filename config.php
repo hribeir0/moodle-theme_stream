@@ -43,9 +43,11 @@ $THEME->requiredblocks = '';
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 
 // Loads the main SCSS file and starting point. Defined in lib.php.
-$THEME->scss = function($theme) {
+$THEME->scss = function ($theme) {
     return theme_stream_get_main_scss_content($theme);
 };
+
+$THEME->yuicssmodules = [];
 
 $THEME->haseditswitch = true;
 
@@ -64,7 +66,7 @@ $THEME->activityheaderconfig = [
 ];
 
 // Remove main menu nodes given the theme settings.
-$THEME->removedprimarynavitems = explode("," , get_config('theme_stream', 'hideprimarynodes'));
+$THEME->removedprimarynavitems = explode(",", get_config('theme_stream', 'hideprimarynodes'));
 
 // Used layouts.
 $THEME->layouts = [

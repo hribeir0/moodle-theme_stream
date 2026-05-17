@@ -89,10 +89,10 @@ function theme_stream_get_pre_scss($theme) {
     $i = 0;
     while ($i <= $slidesmaxtotal) {
         // Pushes to the array.
-        $configurable['homepageheroopacity'.$i] = ['slideropacity'.$i];
+        $configurable['homepageheroopacity' . $i] = ['slideropacity' . $i];
         // If the setting is empty we set a default value to compile scss.
-        if ( get_config('theme_stream', 'homepageheroopacity'.$i) == null) {
-            set_config('homepageheroopacity'.$i, 0.5, 'theme_stream');
+        if (get_config('theme_stream', 'homepageheroopacity' . $i) == null) {
+            set_config('homepageheroopacity' . $i, 0.5, 'theme_stream');
         }
         $i++;
     }
@@ -103,10 +103,9 @@ function theme_stream_get_pre_scss($theme) {
         if (empty($value)) {
             continue;
         }
-        array_map(function($target) use (&$scss, $value) {
+        array_map(function ($target) use (&$scss, $value) {
             $scss .= '$' . $target . ': ' . $value . ";\n";
         }, (array) $targets);
-
     }
     // Prepend pre-scss.
     if (!empty($theme->settings->scsspre)) {
@@ -137,14 +136,21 @@ function theme_stream_get_extra_scss($theme) {
 function theme_stream_get_course_image($id) {
     global $CFG;
     $url = '';
-    require_once( $CFG->libdir . '/filelib.php' );
-    $context = context_course::instance( $id );
+    require_once($CFG->libdir . '/filelib.php');
+    $context = context_course::instance($id);
     $fs = get_file_storage();
-    $files = $fs->get_area_files( $context->id, 'course', 'overviewfiles', 0 );
+    $files = $fs->get_area_files($context->id, 'course', 'overviewfiles', 0);
     foreach ($files as $f) {
         if ($f->is_valid_image()) {
-            $url = moodle_url::make_pluginfile_url( $f->get_contextid(),
-                $f->get_component(), $f->get_filearea(), null, $f->get_filepath(), $f->get_filename(), false );
+            $url = moodle_url::make_pluginfile_url(
+                $f->get_contextid(),
+                $f->get_component(),
+                $f->get_filearea(),
+                null,
+                $f->get_filepath(),
+                $f->get_filename(),
+                false
+            );
         }
     }
     return $url;
@@ -220,7 +226,6 @@ function theme_stream_show_catfrontpage() {
                 $templatecontext['categories'][$n]['imgurl'] = $imgurl;
             }
             $n++;
-
         }
     }
     // If empty setting or no courses on any cat.
@@ -302,7 +307,6 @@ function theme_stream_show_featured_courses() {
             $handler = core_course\customfield\course_handler::create();
             $fieldsvisible = $handler->export_instance_data_object($course->id);
             $templatecontext['featuredcourses'][$n]['rating'] = $fieldsvisible->tool_courserating;
-
         }
         // If a course is missing an image get a standard one from the settings or from the default pix folder.
         if (empty($templatecontext['featuredcourses'][$n]['img'])) {
