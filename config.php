@@ -77,13 +77,6 @@ $THEME->layouts = [
         'defaultregion' => 'side-pre',
         'options' => ['langmenu' => true],
     ],
-    // Login page.
-    'login' => [
-        'file' => 'login.php',
-        'regions' => [],
-        'defaultregion' => [],
-        'options' => ['langmenu' => true],
-    ],
     // Front page.
     'frontpage' => [
         'file' => 'frontpage.php',

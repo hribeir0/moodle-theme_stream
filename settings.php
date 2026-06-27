@@ -100,21 +100,6 @@ if ($ADMIN->fulltree) {
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
-    // Login Page Image.
-    $name = 'theme_stream/loginimg';
-    $title = get_string('loginimg', 'theme_stream');
-    $description = get_string('loginimg_desc', 'theme_stream');
-    $setting = new admin_setting_configstoredfile(
-        $name,
-        $title,
-        $description,
-        'loginimg',
-        0,
-        ['maxfiles' => 1, 'accepted_types' => 'web_image']
-    );
-    $setting->set_updatedcallback('theme_reset_all_caches');
-    $page->add($setting);
-
     // Full-width setting.
     $name = 'theme_stream/fullwidthpage';
     $title = get_string('fullwidthpage', 'theme_stream');
@@ -171,4 +156,5 @@ if ($ADMIN->fulltree) {
     require_once('settings/frontpagesettings.php');
     require_once('settings/coursesettings.php');
     require_once('settings/footersettings.php');
+    require_once('settings/loginsettings.php');
 }

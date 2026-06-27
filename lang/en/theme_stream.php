@@ -136,6 +136,8 @@ $string['primarycolour'] = 'Main colour';
 $string['primarycolour_desc'] = 'Brand colour';
 $string['promoboxwidgetheading'] = 'Promobox widget';
 $string['region-topblock'] = 'Course top area';
+$string['removelogincopy'] = 'Remove login copy';
+$string['removelogincopy_desc'] = 'Keep only the image on the left and remove the default text content.';
 $string['searchcourses'] = 'Search courses';
 $string['searchusers'] = 'Search users';
 $string['secondarycolour'] = 'Secondary colour';
@@ -161,7 +163,7 @@ $string['privacy:metadata'] = 'Stream theme does not store any personal data abo
 $string['featuredcategoriessubtitle'] = 'Categories widget subtitle';
 $string['featuredcategoriessubtitle_desc'] = 'A simple text to use as subtitle for the widget. Will show nothing if setting is empy.';
 // End of Privacy API.
-$string['courseindexheading'] = 'Show extra info in the course index.';
+$string['courseindexheading'] = 'Show fullname or shortname';
 $string['courseindexheading_desc'] = 'Show course name or shortname as heading in the course index.';
 $string['homepageheroopacity'] = 'Overlay opacity';
 $string['homepageheroopacity_desc'] = 'Overlay opacity. 0 transparent, 10 solid dark gray';

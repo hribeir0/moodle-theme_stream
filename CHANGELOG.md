@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.8 - 2026-06-27
+- Moodle 5.2 compatible
+- Standard login page
+- Fix drawers
+- Print course shortname instead of full name in the course index heading
+- Remove default copy information from the login page
+
 ## Version 1.7 - 2026-05-16
 - [FIX] Main slider - Bootstrap 5 compatible
 - [FIX] Secondary navigation alignment

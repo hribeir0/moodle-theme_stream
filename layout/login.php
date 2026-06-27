@@ -15,32 +15,37 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * A login page based on Boost.
+ * Override login layout.
  *
- * @package   theme_stream
- * @copyright 2022 Hugo Ribeiro ribeiro.hugo@gmail.com
- * @copyright based on 2016 Damyon Wiese
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    theme_stream
+ * @copyright  2026 Hugo Ribeiro <ribeiro.hugo@gmail.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
+/**
+ * A login page layout for the stream theme.
+ *
+ * @package   theme_boost
+ * @copyright 2016 Damyon Wiese
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 $bodyattributes = $OUTPUT->body_attributes();
-// Loads theme settings.
+
+// Left-panel instructions. Only set when the admin has defined custom instructions;
+// the template falls back to the default welcome content when this is empty/null.
+$leftinstructions = !empty($CFG->auth_instructions)
+    ? format_text($CFG->auth_instructions, FORMAT_MOODLE, ['context' => context_system::instance()])
+    : null;
 $theme = theme_config::load('stream');
-
-// Sets a default login image if none exists on the theme settings.
-$loginimage = $OUTPUT->image_url('default/loginimage', 'theme');
-// Reads image from the theme settings.
-if ($theme->setting_file_url('loginimg', 'loginimg')) {
-    $loginimage = $theme->setting_file_url('loginimg', 'loginimg');
-}
-
 $templatecontext = [
     'sitename' => format_string($SITE->shortname, true, ['context' => context_course::instance(SITEID), "escape" => false]),
     'output' => $OUTPUT,
     'bodyattributes' => $bodyattributes,
-    'loginimg' => $loginimage,
+    'leftinstructions' => $leftinstructions,
+    'removecopytext' => $theme->settings->removelogincopy,
 ];
 
-echo $OUTPUT->render_from_template('theme_stream/login', $templatecontext);
+echo $OUTPUT->render_from_template('theme_boost/login', $templatecontext);

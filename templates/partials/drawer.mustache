@@ -37,20 +37,27 @@
     }} data-close-on-resize="{{$drawercloseonresize}}0{{/drawercloseonresize}}"{{!
     }}>
     <div class="drawerheader">
+        <div class="drawerheading">
+            {{$drawerheading}}{{/drawerheading}}
+        </div>
+        <div class="draweractions">
+            <div class="drawerheadercontent">
+                {{$drawerheadercontent}}{{/drawerheadercontent}}
+            </div>
         <button
-            class="btn drawertoggle icon-no-margin hidden"
+            class="btn btn-icon icon-size-3 drawertoggle"
             data-toggler="drawers"
             data-action="closedrawer"
             data-target="{{$id}}{{/id}}"
-            data-toggle="tooltip"
-            data-placement="{{$tooltipplacement}}right{{/tooltipplacement}}"
+            data-bs-toggle="tooltip"
+            data-bs-placement="{{$tooltipplacement}}right{{/tooltipplacement}}"
             title="{{$closebuttontext}}{{#str}}closedrawer, core{{/str}}{{/closebuttontext}}"
         >
-            {{#pix}} e/cancel, core {{/pix}}
+            {{$closebuttonicon}}
+                {{! This is the default icon used if the parent doesn't override it }}
+                {{#pix}} e/cancel, core {{/pix}}
+            {{/closebuttonicon}}
         </button>
-        <span class="p-4 courseindexheading">{{courseindexheading}}</span>
-        <div class="drawerheadercontent hidden">
-            {{$drawerheadercontent}}{{/drawerheadercontent}}
         </div>
     </div>
     <div class="drawercontent drag-container" data-usertour="scroller">
@@ -58,5 +65,8 @@
     </div>
 </div>
 {{#js}}
-require(['theme_boost/drawers']);
+M.util.js_pending('theme_boost/drawers:load');
+require(['theme_boost/drawers'], function() {
+    M.util.js_complete('theme_boost/drawers:load');
+});
 {{/js}}

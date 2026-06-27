@@ -29,8 +29,7 @@ The usual workflow. Please set up available options for a better end result. In 
 - Frontpage widgets (categories with images, promobox, featured courses, ...)
 - Activities navigation (prev / next) with tooltips
 - Hidden course warning
-- Login Layout page
-- Activities' icons colors and outline
+- Remove default copy information from the login page
 
 ## Project Status
 
